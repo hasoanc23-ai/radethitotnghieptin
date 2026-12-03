@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ra Đề & Thi Thử Tin Học THPT (Cấu Trúc 2025)</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #0f172a);
+      color: #fff;
+      padding: 18px 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    header .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    header p {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: 0.15s;
+    }
+
+    .tab-btn:hover { background: rgba(255,255,255,0.2); }
+    .tab-btn.active { background: #fff; color: var(--primary-dark); font-weight: 600; }
+
+    main {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .card h2, .card h3 {
+      margin-top: 0;
+      color: #0f172a;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    textarea { min-height: 70px; resize: vertical; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+    }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .q-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fafcff;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #dbeafe;
+      color: var(--primary-dark);
+    }
+
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tf-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 10px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      margin-top: 8px;
+      background: #fff;
+    }
+
+    .exam-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .exam-option:hover { border-color: var(--primary); }
+
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      background: #fff;
+    }
+
+    .tf-table th, .tf-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .tf-table th { background: #f1f5f9; text-align: center; }
+    .tf-table td.center { text-align: center; width: 90px; }
+
+    .score-banner {
+      padding: 16px 20px;
+      border-radius: 10px;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #86efac;
+      margin-bottom: 18px;
+    }
+
+    .feedback-ok { color: var(--success); font-weight: 600; }
+    .feedback-bad { color: var(--danger); font-weight: 600; }
+
+    table.history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    table.history-table th, table.history-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 8px;
+      text-align: left;
+    }
+
+    table.history-table th {
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .muted { color: var(--muted); font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div>
+        <h1>HỆ THỐNG RA ĐỀ &amp; THI THỬ TIN HỌC THPT (2025)</h1>
+        <p>Phần I: Trắc nghiệm nhiều lựa chọn · Phần II: Trắc nghiệm Đúng / Sai · Xuất Word · Tổng hợp điểm</p>
+      </div>
+      <nav>
+        <button class="tab-btn active" data-tab="builder">1. Ra đề &amp; Xuất Word</button>
+        <button class="tab-btn" data-tab="exam">2. Làm bài Online</button>
+        <button class="tab-btn" data-tab="scores">3. Tổng hợp điểm</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: RA ĐỀ & XUẤT WORD -->
+    <section id="tab-builder" class="panel active">
+      <div class="card">
+        <h2>Thông tin đề thi &amp; Tạo đề tự động</h2>
+        <div class="grid-2">
+          <div>
+            <label for="examTitle">Tên đề thi</label>
+            <input id="examTitle" type="text" value="Đề Thi Thử Tốt Nghiệp THPT Môn Tin Học - Mã 101" />
+          </div>
+          <div>
+            <label for="examDuration">Thời gian làm bài (phút)</label>
+            <input id="examDuration" type="number" value="50" min="10" max="180" />
+          </div>
+          <div>
+            <label for="countMCQ">Số câu Phần I (4 lựa chọn A, B, C, D)</label>
+            <input id="countMCQ" type="number" value="6" min="1" max="24" />
+          </div>
+          <div>
+            <label for="countTF">Số câu Phần II (Đúng/Sai - mỗi câu 4 ý a, b, c, d)</label>
+            <input id="countTF" type="number" value="2" min="1" max="4" />
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="btnGenerateAuto">Sinh đề mẫu theo cấu trúc 2025</button>
+          <button class="btn btn-success" id="btnExportWord">Xuất đề thi ra file Word (.doc)</button>
+          <button class="btn btn-outline" id="btnSaveBank">Lưu đề hiện tại</button>
+          <button class="btn btn-outline" id="btnResetDefault">Khôi phục ngân hàng gốc</button>
+        </div>
+        <p class="muted" style="margin-top:10px;">
+          * Thang điểm gợi ý theo cấu trúc 2025: Phần I tối đa 6.0 điểm (0.25đ/câu nếu đủ 24 câu; app tự quy đổi theo tổng số câu Phần I). Phần II tối đa 4.0 điểm (mỗi câu có 4 ý; đúng 1 ý: 0.1đ, 2 ý: 0.25đ, 3 ý: 0.5đ, cả 4 ý: 1.0đ).
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="q-header">
+          <h3>Phần I: Câu hỏi trắc nghiệm nhiều lựa chọn (A, B, C, D)</h3>
+          <button class="btn btn-primary btn-sm" id="btnAddMCQ">+ Thêm câu Phần I</button>
+        </div>
+        <div id="builderMCQList"></div>
+      </div>
+
+      <div class="card">
+        <div class="q-header">
+          <h3>Phần II: Câu hỏi trắc nghiệm Đúng / Sai (4 ý a, b, c, d)</h3>
+          <button class="btn btn-primary btn-sm" id="btnAddTF">+ Thêm câu Phần II</button>
+        </div>
+        <div id="builderTFList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LÀM BÀI ONLINE -->
+    <section id="tab-exam" class="panel">
+      <div class="card">
+        <h2>Làm bài thi trực tuyến</h2>
+        <div class="grid-2">
+          <div>
+            <label for="studentName">Họ và tên học sinh *</label>
+            <input id="studentName" type="text" placeholder="Ví dụ: Nguyễn Văn An" />
+          </div>
+          <div>
+            <label for="studentClass">Lớp / Mã học sinh</label>
+            <input id="studentClass" type="text" placeholder="Ví dụ: 12A1 - HS012" />
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-success" id="btnSubmitExam">Nộp bài &amp; Chấm điểm</button>
+          <button class="btn btn-outline" id="btnClearAnswers">Xóa lựa chọn đã làm</button>
+        </div>
+      </div>
+
+      <div id="examResultArea"></div>
+      <div id="examPaperArea" class="card"></div>
+    </section>
+
+    <!-- TAB 3: TỔNG HỢP ĐIỂM -->
+    <section id="tab-scores" class="panel">
+      <div class="card">
+        <div class="q-header">
+          <div>
+            <h2>Tổng hợp điểm &amp; Lịch sử nộp bài</h2>
+            <p class="muted" style="margin:0;">Dữ liệu được lưu cục bộ trên trình duyệt của máy này (localStorage).</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" id="btnExportCSV">Xuất bảng điểm (.csv)</button>
+            <button class="btn btn-danger btn-sm" id="btnClearHistory">Xóa toàn bộ lịch sử</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="statsSummary"></div>
+
+      <div class="card">
+        <h3>Danh sách các lần nộp bài</h3>
+        <div style="overflow-x:auto;">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Thời gian nộp</th>
+                <th>Họ tên</th>
+                <th>Lớp</th>
+                <th>Đề thi</th>
+                <th>Điểm Phần I</th>
+                <th>Điểm Phần II</th>
+                <th>Tổng điểm</th>
+                <th>Chi tiết</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_EXAM_KEY = "tin2025_current_exam_v1";
+    const STORAGE_SCORES_KEY = "tin2025_submissions_v1";
+
+    const QUESTION_BANK = {
+      mcq: [
+        {
+          question: "Thiết bị nào sau đây dùng để kết nối các mạng máy tính có cấu trúc khác nhau (ví dụ mạng LAN với mạng WAN/Internet)?",
+          options: ["Switch", "Hub", "Router", "Repeater"],
+          answer: 2
+        },
+        {
+          question: "Trong ngôn ngữ HTML, thẻ nào dùng để tạo một đường liên kết tới trang web khác?",
+          options: ["<link>", "<a>", "<href>", "<url>"],
+          answer: 1
+        },
+        {
+          question: "Phát biểu nào sau đây nêu đúng lợi ích chính của điện toán đám mây (Cloud Computing)?",
+          options: [
+            "Không cần kết nối Internet khi sử dụng tài nguyên từ xa",
+            "Dễ dàng mở rộng tài nguyên và truy cập dữ liệu từ nhiều thiết bị",
+            "Loại bỏ hoàn toàn mọi nguy cơ mất an toàn thông tin",
+            "Chỉ hoạt động trên một hệ điều hành duy nhất"
+          ],
+          answer: 1
+        },
+        {
+          question: "Trong quản trị cơ sở dữ liệu quan hệ, khóa chính (Primary Key) có vai trò gì?",
+          options: [
+            "Liên kết hai bảng với nhau",
+            "Sắp xếp dữ liệu theo thứ tự bảng chữ cái",
+            "Định danh duy nhất mỗi bản ghi trong bảng và không nhận giá trị NULL",
+            "Tăng dung lượng lưu trữ của bảng"
+          ],
+          answer: 2
+        },
+        {
+          question: "Giao thức nào sau đây là giao thức chuẩn để truyền tải các trang web trên Internet?",
+          options: ["FTP", "SMTP", "HTTP/HTTPS", "POP3"],
+          answer: 2
+        },
+        {
+          question: "Trong CSS, thuộc tính nào dùng để thay đổi màu chữ của phần tử?",
+          options: ["background-color", "font-style", "color", "text-align"],
+          answer: 2
+        },
+        {
+          question: "Hành động nào sau đây thể hiện ứng xử có văn hóa và an toàn trên không gian mạng?",
+          options: [
+            "Chia sẻ thông tin cá nhân của người khác khi chưa được phép",
+            "Nhấp vào liên kết lạ gửi qua tin nhắn yêu cầu nhập mật khẩu",
+            "Kiểm chứng nguồn tin trước khi chia sẻ và bật xác thực hai yếu tố",
+            "Sử dụng chung một mật khẩu đơn giản cho mọi tài khoản"
+          ],
+          answer: 2
+        },
+        {
+          question: "Trong Python, kết quả của biểu thức 17 // 4 là bao nhiêu?",
+          options: ["4.25", "4", "1", "5"],
+          answer: 1
+        }
+      ],
+      tf: [
+        {
+          question: "Một trường THPT xây dựng website giới thiệu hoạt động câu lạc bộ Tin học và lưu trữ danh sách thành viên. Khi triển khai và vận hành hệ thống, các nhận định sau đây là Đúng hay Sai?",
+          statements: [
+            { text: "a) Sử dụng giao thức HTTPS giúp mã hóa dữ liệu truyền giữa trình duyệt và máy chủ.", answer: true },
+            { text: "b) Mật khẩu quản trị website có thể lưu trực tiếp dưới dạng văn bản thuần trong mã nguồn HTML để dễ kiểm tra.", answer: false },
+            { text: "c) Sao lưu cơ sở dữ liệu định kỳ giúp khôi phục thông tin khi gặp sự cố phần cứng hoặc xóa nhầm.", answer: true },
+            { text: "d) Mọi học sinh truy cập website đều cần có quyền chỉnh sửa trực tiếp dữ liệu của các thành viên khác.", answer: false }
+          ]
+        },
+        {
+          question: "Trong thiết kế cơ sở dữ liệu quản lý thư viện gồm hai bảng SACH(MaSach, TenSach, MaTacGia) và TACGIA(MaTacGia, TenTacGia). Xét các phát biểu sau:",
+          statements: [
+            { text: "a) MaTacGia trong bảng TACGIA có thể làm khóa chính của bảng TACGIA.", answer: true },
+            { text: "b) MaTacGia trong bảng SACH đóng vai trò khóa ngoại tham chiếu tới bảng TACGIA.", answer: true },
+            { text: "c) Một cuốn sách trong bảng SACH luôn có thể mang nhiều giá trị MaSach giống nhau cho các bản sao khác nhau mà không cần quy ước riêng.", answer: false },
+            { text: "d) Tách riêng bảng TACGIA giúp giảm trùng lặp dữ liệu tên tác giả khi có nhiều sách cùng tác giả.", answer: true }
+          ]
+        },
+        {
+          question: "Khi sử dụng trí tuệ nhân tạo (AI) hỗ trợ học tập lập trình Tin học, các ý kiến sau đây Đúng hay Sai?",
+          statements: [
+            { text: "a) AI có thể gợi ý giải thích lỗi cú pháp và đề xuất hướng tối ưu thuật toán.", answer: true },
+            { text: "b) Mọi đoạn mã do AI sinh ra đều luôn chính xác 100% và an toàn, không cần kiểm thử lại.", answer: false },
+            { text: "c) Người học cần hiểu bản chất lời giải để tự viết và bảo vệ bài làm của mình.", answer: true },
+            { text: "d) Không nên chia sẻ thông tin cá nhân nhạy cảm (số căn cước, mật khẩu, địa chỉ riêng) vào khung chat AI công cộng.", answer: true }
+          ]
+        }
+      ]
+    };
+
+    let currentExam = loadExam();
+
+    function getDefaultExam() {
+      return {
+        title: "Đề Thi Thử Tốt Nghiệp THPT Môn Tin Học - Mã 101",
+        duration: 50,
+        mcq: structuredClone(QUESTION_BANK.mcq.slice(0, 6)),
+        tf: structuredClone(QUESTION_BANK.tf.slice(0, 2))
+      };
+    }
+
+    function loadExam() {
+      try {
+        const raw = localStorage.getItem(STORAGE_EXAM_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return getDefaultExam();
+    }
+
+    function saveExam(showAlert = false) {
+      currentExam.title = document.getElementById("examTitle").value.trim() || "Đề Thi Tin Học THPT";
+      currentExam.duration = parseInt(document.getElementById("examDuration").value, 10) || 50;
+      localStorage.setItem(STORAGE_EXAM_KEY, JSON.stringify(currentExam));
+      renderExamPaper();
+      if (showAlert) alert("Đã lưu cấu hình đề thi hiện tại!");
+    }
+
+    function loadSubmissions() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_SCORES_KEY) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveSubmissions(list) {
+      localStorage.setItem(STORAGE_SCORES_KEY, JSON.stringify(list));
+    }
+
+    // Chuyển tab
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        const tabId = "tab-" + btn.dataset.tab;
+        document.getElementById(tabId).classList.add("active");
+        if (btn.dataset.tab === "exam") renderExamPaper();
+        if (btn.dataset.tab === "scores") renderScoresTab();
+      });
+    });
+
+    // Render phần ra đề
+    function renderBuilder() {
+      document.getElementById("examTitle").value = currentExam.title;
+      document.getElementById("examDuration").value = currentExam.duration;
+      document.getElementById("countMCQ").value = currentExam.mcq.length;
+      document.getElementById("countTF").value = currentExam.tf.length;
+
+      const mcqContainer = document.getElementById("builderMCQList");
+      mcqContainer.innerHTML = "";
+      currentExam.mcq.forEach((q, idx) => {
+        const div = document.createElement("div");
+        div.className = "q-box";
+        div.innerHTML = `
+          <div class="q-header">
+            <span class="badge">Câu ${idx + 1} (Phần I)</span>
+            <button class="btn btn-danger btn-sm" onclick="removeMCQ(${idx})">Xóa câu</button>
+          </div>
+          <label>Nội dung câu hỏi</label>
+          <textarea onchange="updateMCQText(${idx}, this.value)">${escapeHTML(q.question)}</textarea>
+          <div class="opts-grid">
+            ${["A", "B", "C", "D"].map((lbl, oIdx) => `
+              <div>
+                <label>Phương án ${lbl}</label>
+                <input type="text" value="${escapeHTML(q.options[oIdx] || "")}" onchange="updateMCQOption(${idx}, ${oIdx}, this.value)" />
+              </div>
+            `).join("")}
+          </div>
+          <div style="margin-top:10px; max-width:240px;">
+            <label>Đáp án đúng</label>
+            <select onchange="updateMCQAnswer(${idx}, parseInt(this.value, 10))">
+              ${["A", "B", "C", "D"].map((lbl, oIdx) => `
+                <option value="${oIdx}" ${q.answer === oIdx ? "selected" : ""}>Phương án ${lbl}</option>
+              `).join("")}
+            </select>
+          </div>
+        `;
+        mcqContainer.appendChild(div);
+      });
+
+      const tfContainer = document.getElementById("builderTFList");
+      tfContainer.innerHTML = "";
+      currentExam.tf.forEach((q, idx) => {
+        const div = document.createElement("div");
+        div.className = "q-box";
+        div.innerHTML = `
+          <div class="q-header">
+            <span class="badge">Câu ${idx + 1} (Phần II - Đúng/Sai)</span>
+            <button class="btn btn-danger btn-sm" onclick="removeTF(${idx})">Xóa câu</button>
+          </div>
+          <label>Ngữ cảnh / Câu dẫn</label>
+          <textarea onchange="updateTFText(${idx}, this.value)">${escapeHTML(q.question)}</textarea>
+          ${q.statements.map((st, sIdx) => `
+            <div class="tf-row">
+              <input type="text" value="${escapeHTML(st.text)}" onchange="updateTFStatementText(${idx}, ${sIdx}, this.value)" />
+              <select style="width:120px;" onchange="updateTFStatementAns(${idx}, ${sIdx}, this.value === 'true')">
+                <option value="true" ${st.answer === true ? "selected" : ""}>Đúng</option>
+                <option value="false" ${st.answer === false ? "selected" : ""}>Sai</option>
+              </select>
+            </div>
+          `).join("")}
+        `;
+        tfContainer.appendChild(div);
+      });
+    }
+
+    window.updateMCQText = (i, val) => { currentExam.mcq[i].question = val; saveExam(); };
+    window.updateMCQOption = (i, o, val) => { currentExam.mcq[i].options[o] = val; saveExam(); };
+    window.updateMCQAnswer = (i, ans) => { currentExam.mcq[i].answer = ans; saveExam(); };
+    window.removeMCQ = (i) => { currentExam.mcq.splice(i, 1); saveExam(); renderBuilder(); };
+
+    window.updateTFText = (i, val) => { currentExam.tf[i].question = val; saveExam(); };
+    window.updateTFStatementText = (i, s, val) => { currentExam.tf[i].statements[s].text = val; saveExam(); };
+    window.updateTFStatementAns = (i, s, val) => { currentExam.tf[i].statements[s].answer = val; saveExam(); };
+    window.removeTF = (i) => { currentExam.tf.splice(i, 1); saveExam(); renderBuilder(); };
+
+    document.getElementById("btnAddMCQ").addEventListener("click", () => {
+      currentExam.mcq.push({
+        question: "Nhập nội dung câu hỏi trắc nghiệm mới...",
+        options: ["Lựa chọn A", "Lựa chọn B", "Lựa chọn C", "Lựa chọn D"],
+        answer: 0
+      });
+      saveExam();
+      renderBuilder();
+    });
+
+    document.getElementById("btnAddTF").addEventListener("click", () => {
+      currentExam.tf.push({
+        question: "Nhập ngữ cảnh / câu dẫn cho câu hỏi Đúng/Sai...",
+        statements: [
+          { text: "a) Ý nhận định thứ nhất...", answer: true },
+          { text: "b) Ý nhận định thứ hai...", answer: false },
+          { text: "c) Ý nhận định thứ ba...", answer: true },
+          { text: "d) Ý nhận định thứ tư...", answer: false }
+        ]
+      });
+      saveExam();
+      renderBuilder();
+    });
+
+    document.getElementById("btnGenerateAuto").addEventListener("click", () => {
+      const nMcq = Math.max(1, Math.min(24, parseInt(document.getElementById("countMCQ").value, 10) || 6));
+      const nTf = Math.max(1, Math.min(4, parseInt(document.getElementById("countTF").value, 10) || 2));
+
+      const poolMcq = shuffle(structuredClone(QUESTION_BANK.mcq));
+      const builtMcq = [];
+      for (let i = 0; i < nMcq; i++) {
+        const base = poolMcq[i % poolMcq.length];
+        builtMcq.push({
+          question: base.question,
+          options: [...base.options],
+          answer: base.answer
+        });
+      }
+
+      const poolTf = shuffle(structuredClone(QUESTION_BANK.tf));
+      const builtTf = [];
+      for (let i = 0; i < nTf; i++) {
+        const base = poolTf[i % poolTf.length];
+        builtTf.push(structuredClone(base));
+      }
+
+      currentExam.mcq = builtMcq;
+      currentExam.tf = builtTf;
+      saveExam(true);
+      renderBuilder();
+    });
+
+    document.getElementById("btnSaveBank").addEventListener("click", () => saveExam(true));
+    document.getElementById("btnResetDefault").addEventListener("click", () => {
+      currentExam = getDefaultExam();
+      saveExam(true);
+      renderBuilder();
+    });
+
+    // Xuất file Word (.doc)
+    document.getElementById("btnExportWord").addEventListener("click", () => {
+      saveExam();
+      const letters = ["A", "B", "C", "D"];
+      let html = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office'
+              xmlns:w='urn:schemas-microsoft-com:office:word'
+              xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset="utf-8"><title>${escapeHTML(currentExam.title)}</title>
+        <style>
+          body { font-family: "Times New Roman", serif; font-size: 13pt; line-height: 1.45; }
+          h1 { font-size: 15pt; text-align: center; text-transform: uppercase; margin-bottom: 4px; }
+          .meta { text-align: center; font-style: italic; margin-bottom: 16px; }
+          h2 { font-size: 13.5pt; margin-top: 16px; }
+          table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+          th, td { border: 1px solid #000; padding: 6px 8px; }
+        </style></head><body>
+        <h1>${escapeHTML(currentExam.title)}</h1>
+        <div class="meta">Môn: Tin học · Thời gian làm bài: ${currentExam.duration} phút (không kể thời gian giao đề)</div>
+
+        <h2>PHẦN I. Câu hỏi trắc nghiệm nhiều lựa chọn</h2>
+        ${currentExam.mcq.map((q, i) => `
+          <p><strong>Câu ${i + 1}.</strong> ${escapeHTML(q.question)}</p>
+          <p>
+            ${q.options.map((opt, oIdx) => `<strong>${letters[oIdx]}.</strong> ${escapeHTML(opt)} &nbsp;&nbsp;&nbsp;`).join("")}
+          </p>
+        `).join("")}
+
+        <h2>PHẦN II. Câu hỏi trắc nghiệm đúng sai</h2>
+        ${currentExam.tf.map((q, i) => `
+          <p><strong>Câu ${i + 1}.</strong> ${escapeHTML(q.question)}</p>
+          <table>
+            <thead>
+              <tr><th>Nội dung nhận định</th><th style="width:70px;text-align:center;">Đúng</th><th style="width:70px;text-align:center;">Sai</th></tr>
+            </thead>
+            <tbody>
+              ${q.statements.map(st => `
+                <tr>
+                  <td>${escapeHTML(st.text)}</td>
+                  <td style="text-align:center;">&#9744;</td>
+                  <td style="text-align:center;">&#9744;</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `).join("")}
+
+        <br/><hr/>
+        <h2>HƯỚNG DẪN CHẤM / ĐÁP ÁN THAM KHẢO</h2>
+        <p><strong>Phần I:</strong> ${currentExam.mcq.map((q, i) => `Câu ${i + 1}: ${letters[q.answer]}`).join(" · ")}</p>
+        ${currentExam.tf.map((q, i) => `
+          <p><strong>Câu ${i + 1} (Phần II):</strong> ${q.statements.map(st => `${escapeHTML(st.text.slice(0, 2))} ${st.answer ? "Đúng" : "Sai"}`).join(", ")}</p>
+        `).join("")}
+        </body></html>
+      `;
+
+      const blob = new Blob(["\ufeff", html], { type: "application/msword;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeName = currentExam.title.toLowerCase().replace(/[^a-z0-9à-ỹ]+/gi, "_");
+      a.href = url;
+      a.download = `${safeName || "de_thi_tin_hoc"}.doc`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Làm bài online & Chấm điểm
+    function renderExamPaper() {
+      const container = document.getElementById("examPaperArea");
+      const letters = ["A", "B", "C", "D"];
+      container.innerHTML = `
+        <div class="q-header">
+          <div>
+            <h2 style="margin:0;">${escapeHTML(currentExam.title)}</h2>
+            <p class="muted" style="margin:4px 0 0;">Thời gian: ${currentExam.duration} phút · Tổng: ${currentExam.mcq.length} câu Phần I + ${currentExam.tf.length} câu Phần II</p>
+          </div>
+        </div>
+        <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;"/>
+        <h3>Phần I: Trắc nghiệm nhiều lựa chọn</h3>
+        ${currentExam.mcq.map((q, idx) => `
+          <div class="q-box">
+            <div><strong>Câu ${idx + 1}:</strong> ${escapeHTML(q.question)}</div>
+            ${q.options.map((opt, oIdx) => `
+              <label class="exam-option">
+                <input type="radio" name="mcq_${idx}" value="${oIdx}" />
+                <span><strong>${letters[oIdx]}.</strong> ${escapeHTML(opt)}</span>
+              </label>
+            `).join("")}
+          </div>
+        `).join("")}
+
+        <h3>Phần II: Trắc nghiệm Đúng / Sai</h3>
+        ${currentExam.tf.map((q, idx) => `
+          <div class="q-box">
+            <div><strong>Câu ${idx + 1}:</strong> ${escapeHTML(q.question)}</div>
+            <table class="tf-table">
+              <thead>
+                <tr>
+                  <th>Ý / Nhận định</th>
+                  <th style="width:90px;">Đúng</th>
+                  <th style="width:90px;">Sai</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${q.statements.map((st, sIdx) => `
+                  <tr>
+                    <td>${escapeHTML(st.text)}</td>
+                    <td class="center"><input type="radio" name="tf_${idx}_${sIdx}" value="true" /></td>
+                    <td class="center"><input type="radio" name="tf_${idx}_${sIdx}" value="false" /></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    // Điểm Phần II theo cấu trúc 2025: 1 ý đúng = 0.1đ, 2 ý = 0.25đ, 3 ý = 0.5đ, 4 ý = 1.0đ
+    function calcTFQuestionScore(correctCount) {
+      const table = { 0: 0, 1: 0.1, 2: 0.25, 3: 0.5, 4: 1.0 };
+      return table[correctCount] ?? 0;
+    }
+
+    document.getElementById("btnClearAnswers").addEventListener("click", () => {
+      document.querySelectorAll('#examPaperArea input[type="radio"]').forEach(r => r.checked = false);
+      document.getElementById("examResultArea").innerHTML = "";
+    });
+
+    document.getElementById("btnSubmitExam").addEventListener("click", () => {
+      const name = document.getElementById("studentName").value.trim();
+      if (!name) {
+        alert("Vui lòng nhập họ và tên học sinh trước khi nộp bài.");
+        document.getElementById("studentName").focus();
+        return;
+      }
+      const studentClass = document.getElementById("studentClass").value.trim() || "Chưa rõ";
+      const letters = ["A", "B", "C", "D"];
+
+      // Chấm Phần I (tối đa 6.0 điểm)
+      let mcqCorrect = 0;
+      const mcqDetails = currentExam.mcq.map((q, idx) => {
+        const chosenEl = document.querySelector(`input[name="mcq_${idx}"]:checked`);
+        const chosen = chosenEl ? parseInt(chosenEl.value, 10) : null;
+        const isCorrect = chosen === q.answer;
+        if (isCorrect) mcqCorrect++;
+        return { index: idx + 1, chosen, answer: q.answer, isCorrect };
+      });
+
+      const maxMcqScore = 6.0;
+      const mcqScore = currentExam.mcq.length > 0
+        ? Number(((mcqCorrect / currentExam.mcq.length) * maxMcqScore).toFixed(2))
+        : 0;
+
+      // Chấm Phần II (mỗi câu tối đa 1.0 điểm)
+      let tfScore = 0;
+      const tfDetails = currentExam.tf.map((q, idx) => {
+        let rightStatements = 0;
+        const stmtRes = q.statements.map((st, sIdx) => {
+          const el = document.querySelector(`input[name="tf_${idx}_${sIdx}"]:checked`);
+          const val = el ? (el.value === "true") : null;
+          const ok = val === st.answer;
+          if (ok) rightStatements++;
+          return { text: st.text, chosen: val, answer: st.answer, ok };
+        });
+        const qPts = calcTFQuestionScore(rightStatements);
+        tfScore += qPts;
+        return { index: idx + 1, rightStatements, points: qPts, stmtRes };
+      });
+      tfScore = Number(tfScore.toFixed(2));
+      const totalScore = Number((mcqScore + tfScore).toFixed(2));
+
+      const record = {
+        id: Date.now(),
+        submittedAt: new Date().toLocaleString("vi-VN"),
+        studentName: name,
+        studentClass,
+        examTitle: currentExam.title,
+        mcqCorrect,
+        mcqTotal: currentExam.mcq.length,
+        mcqScore,
+        tfScore,
+        totalScore,
+        mcqDetails,
+        tfDetails
+      };
+
+      const history = loadSubmissions();
+      history.unshift(record);
+      saveSubmissions(history);
+
+      document.getElementById("examResultArea").innerHTML = `
+        <div class="card score-banner">
+          <h3 style="margin:0 0 6px;">Kết quả bài làm: ${escapeHTML(name)} (${escapeHTML(studentClass)})</h3>
+          <div>
+            <strong>Tổng điểm: ${totalScore.toFixed(2)}</strong>
+            · Phần I: <strong>${mcqScore.toFixed(2)}</strong> (${mcqCorrect}/${currentExam.mcq.length} câu đúng)
+            · Phần II: <strong>${tfScore.toFixed(2)}</strong>
+          </div>
+          <div style="margin-top:10px; font-size:0.9rem;">
+            ${mcqDetails.map(d => `
+              <span class="${d.isCorrect ? "feedback-ok" : "feedback-bad"}" style="margin-right:10px;">
+                P1-C${d.index}: ${d.chosen !== null ? letters[d.chosen] : "-"} (Đáp án: ${letters[d.answer]})
+              </span>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      document.getElementById("examResultArea").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Tổng hợp điểm
+    function renderScoresTab() {
+      const list = loadSubmissions();
+      const summaryEl = document.getElementById("statsSummary");
+      const tbody = document.getElementById("historyBody");
+
+      if (list.length === 0) {
+        summaryEl.innerHTML = `<p class="muted" style="margin:0;">Chưa có lượt nộp bài nào. Hãy chuyển sang tab <strong>2. Làm bài Online</strong> để thử nộp bài.</p>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="muted" style="text-align:center;">Chưa có dữ liệu</td></tr>`;
+        return;
+      }
+
+      const avg = (list.reduce((s, r) => s + r.totalScore, 0) / list.length).toFixed(2);
+      const max = Math.max(...list.map(r => r.totalScore)).toFixed(2);
+      const min = Math.min(...list.map(r => r.totalScore)).toFixed(2);
+
+      summaryEl.innerHTML = `
+        <div class="grid-2">
+          <div><strong>Tổng số lượt nộp:</strong> ${list.length}</div>
+          <div><strong>Điểm trung bình:</strong> ${avg}</div>
+          <div><strong>Điểm cao nhất:</strong> ${max}</div>
+          <div><strong>Điểm thấp nhất:</strong> ${min}</div>
+        </div>
+      `;
+
+      tbody.innerHTML = list.map((r, i) => `
+        <tr>
+          <td>${escapeHTML(r.submittedAt)}</td>
+          <td><strong>${escapeHTML(r.studentName)}</strong></td>
+          <td>${escapeHTML(r.studentClass)}</td>
+          <td>${escapeHTML(r.examTitle)}</td>
+          <td>${r.mcqScore.toFixed(2)} (${r.mcqCorrect}/${r.mcqTotal})</td>
+          <td>${r.tfScore.toFixed(2)}</td>
+          <td><strong>${r.totalScore.toFixed(2)}</strong></td>
+          <td><button class="btn btn-outline btn-sm" onclick="viewSubmission(${i})">Xem</button></td>
+        </tr>
+      `).join("");
+    }
+
+    window.viewSubmission = (index) => {
+      const list = loadSubmissions();
+      const r = list[index];
+      if (!r) return;
+      const letters = ["A", "B", "C", "D"];
+      const tfSummary = r.tfDetails.map(d =>
+        `Câu ${d.index}: ${d.rightStatements}/4 ý đúng (${d.points}đ)`
+      ).join("\n");
+      alert(
+        `Học sinh: ${r.studentName} (${r.studentClass})\n` +
+        `Đề: ${r.examTitle}\n` +
+        `Nộp lúc: ${r.submittedAt}\n` +
+        `Phần I: ${r.mcqScore.toFixed(2)}đ (${r.mcqCorrect}/${r.mcqTotal}) - ` +
+        r.mcqDetails.map(m => `C${m.index}:${m.chosen !== null ? letters[m.chosen] : "?"}/${letters[m.answer]}`).join(", ") +
+        `\nPhần II: ${r.tfScore.toFixed(2)}đ\n${tfSummary}\n` +
+        `Tổng điểm: ${r.totalScore.toFixed(2)}đ`
+      );
+    };
+
+    document.getElementById("btnExportCSV").addEventListener("click", () => {
+      const list = loadSubmissions();
+      if (!list.length) return alert("Chưa có dữ liệu điểm để xuất.");
+      const headers = ["Thoi_gian", "Ho_ten", "Lop", "De_thi", "Diem_Phan_I", "Diem_Phan_II", "Tong_diem"];
+      const rows = list.map(r => [
+        `"${r.submittedAt}"`,
+        `"${r.studentName.replaceAll('"', '""')}"`,
+        `"${r.studentClass.replaceAll('"', '""')}"`,
+        `"${r.examTitle.replaceAll('"', '""')}"`,
+        r.mcqScore,
+        r.tfScore,
+        r.totalScore
+      ].join(","));
+      const csv = "\ufeff" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "tong_hop_diem_tin_hoc.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnClearHistory").addEventListener("click", () => {
+      if (confirm("Bạn có chắc muốn xóa toàn bộ lịch sử nộp bài trên trình duyệt này?")) {
+        saveSubmissions([]);
+        renderScoresTab();
+      }
+    });
+
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    renderBuilder();
+    renderExamPaper();
+  </script>
+</body>
+</html>
